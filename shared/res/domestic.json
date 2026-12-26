@@ -52,6 +52,22 @@
         "expandedSelectors": [".xhs-ai-history-expanded .xhs-ai-history-panel"],
         "collapsedSelectors": [".xhs-ai-history-collapsed"]
       },
+      "newSession": {
+        "url": "https://www.xiaohongshu.com/ai_chat",
+        "urlPattern": "^https?://(?:www\\.)?xiaohongshu\\.com/ai_chat/?(?:\\?(?![^#]*(?:conversationId=[^&#]+|channel_))[^#]*)?(?:#.*)?$",
+        "clickText": ["新对话", "新话题", "新建对话", "新建"],
+        "selectors": [
+          "a[href='/ai_chat']",
+          "a[href^='/ai_chat']:not([href*='conversationId'])",
+          ".xhs-ai-history-expanded a[href='/ai_chat']",
+          ".xhs-ai-history-panel a[href='/ai_chat']",
+          ".xhs-ai-history-panel a[href^='/ai_chat']:not([href*='conversationId'])",
+          ".xhs-ai-history-panel .xhs-ai-history-new-chat",
+          ".xhs-ai-history-header [role='button']",
+          ".xhs-ai-fold-icon + * a[href='/ai_chat']",
+          "svg.xhs-ai-history-icon-btn"
+        ]
+      },
       "expand": {
         "selectors": [
           "body:not(:has(.ai-chat-input-box)) a.link-wrapper[href^='/ai_chat']",
@@ -70,7 +86,7 @@
       "send": { "method": "enter" },
       "hideInput": {
         "selectors": ["div.textarea-container.ai-chat-input-box"],
-        "newChatUrlPattern": "^https?://(?:www\\.)?xiaohongshu\\.com/ai_chat(?:\\?(?![^#]*conversationId=)[^#]*)?$"
+        "newChatUrlPattern": "^https?://(?:www\\.)?xiaohongshu\\.com/ai_chat/?(?:\\?(?![^#]*(?:conversationId=[^&#]+|channel_))[^#]*)?(?:#.*)?$"
       }
     }
   },

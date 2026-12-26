@@ -1,5 +1,30 @@
 [
   {
+    "id": "aistudio",
+    "name": "Google AI Studio",
+    "url": "https://aistudio.google.com/app/prompts/new_chat",
+    "theme": "reload",
+    "actions": {
+      "findInput": { "selectors": ["textarea[aria-label='Enter a prompt']", "textarea[formcontrolname='promptText']", "ms-prompt-box textarea"] },
+      "clearInput": { "selectors": ["textarea[aria-label='Enter a prompt']", "textarea[formcontrolname='promptText']", "textarea"] },
+      "addText": { "method": "insertText" },
+      "addFile": {
+        "method": "fileInput",
+        "selectors": ["input.file-input", "ms-prompt-box input[type='file']"],
+        "waitFor": "ms-run-button button.ms-button-primary:not([disabled])"
+      },
+      "send": { "method": "click", "selectors": ["ms-run-button button.ms-button-primary", "ms-run-button button"] },
+      "readAnswer": { "selectors": ["ms-chat-turn.agent-turn .markdown-wrapper", ".chat-turn-container.model .turn-content"] },
+      "readQuestions": { "selectors": ["ms-chat-turn.user-turn .turn-content", ".chat-turn-container.user .turn-content"] },
+      "hideInput": { "selectors": ["ms-prompt-box", "footer:has(textarea[aria-label='Enter a prompt'])"], "chatDetect": "ms-chat-turn.agent-turn" },
+      "newSession": {
+        "url": "https://aistudio.google.com/app/prompts/new_chat",
+        "urlPattern": "^https://aistudio\\.google\\.com/app/prompts/new_chat/?(?:\\?.*)?$",
+        "selectors": ["button[aria-label='New chat']"]
+      }
+    }
+  },
+  {
     "id": "chatgpt",
     "name": "ChatGPT",
     "url": "https://chatgpt.com/",

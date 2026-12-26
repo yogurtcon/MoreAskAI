@@ -154,6 +154,17 @@
     return false;
   }
 
+  /** query 里带了非空的会话 id → 已是具体对话 (conversationId= 空值仍算新对话, 如小红书点点) */
+  function hasNonemptySessionQuery(q) {
+    if (!q) return false;
+    var re = /[?&](chat[_-]?id|conversation[_-]?id|session[_-]?id|sessionId|chatId)=([^&#]*)/gi;
+    var m;
+    while ((m = re.exec(q))) {
+      if (m[2]) return true;
+    }
+    return false;
+  }
+
   /**
    * 落地页 / 新对话页 / 临时会话页 (还不能用来精确恢复):
    * - 等于站点目录首页
@@ -165,6 +176,10 @@
   function isLandingUrl(url, site) {
     if (!url) return true;
     if (isTempChatUrl(url)) return true;
+    try {
+      var u0 = new URL(cleanUrl(url) || url);
+      if (hasNonemptySessionQuery(u0.search || "")) return false;
+    } catch (e) {}
     if (site && site.url && samePage(url, site.url)) return true;
     try {
       var u = new URL(cleanUrl(url) || url);
@@ -176,7 +191,7 @@
       if (/\/chat\/[0-9a-f]{8}-[0-9a-f-]{27,}/i.test(p)) return false; // Claude uuid
       if (/\/chat\/[a-zA-Z0-9_-]{12,}/i.test(p)) return false;
       if (/\/(conversation|conversations|share)\/[a-zA-Z0-9_-]{8,}/i.test(p)) return false;
-      if (/[?&](chat[_-]?id|conversation[_-]?id|session[_-]?id|sessionId|chatId)=/i.test(q)) return false;
+      if (hasNonemptySessionQuery(q)) return false;
       if (/\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p)) return false;
       // 末段很长的 token, 多半是会话 id
       var last = p.split("/").pop() || "";

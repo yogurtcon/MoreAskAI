@@ -162,6 +162,7 @@
         "shared/src/js/inject/injector.js",
         "shared/src/js/inject/send-dedupe.js",
         "shared/src/js/inject/injector_sidebar.js",
+        "shared/src/js/inject/injector_newsession.js",
         "shared/src/js/inject/injector_timeline.js",
         "shared/src/js/inject/quote-button.js",
         "chrome/src/js/content.js"
@@ -189,6 +190,12 @@
       "run_at": "document_start",
       "all_frames": true,
       "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.aistudio.google.com/*"],
+      "js": ["chrome/src/js/aistudio-defaults.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     },
     {
       "matches": [
